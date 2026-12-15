@@ -9,9 +9,8 @@ it. It verifies bytes it is handed; it fetches nothing and signs
 nothing.
 
 Read [DEV-PROCESS.md](DEV-PROCESS.md) first: it says how work is done
-here (the prompt log, testing, documentation, code comments, and what
-each folder holds). This file holds what is particular to this
-repository.
+here (testing, documentation, code comments, and what each folder
+holds). This file holds what is particular to this repository.
 
 ## Where the detail lives
 
@@ -42,7 +41,7 @@ repository.
 ├── docs/contributing/ # contributor documentation
 ├── admin/scripts/     # the comment and prose gates, and vale-counts
 ├── patch/             # pending workflow changes, as patches
-├── sketch/            # working files and the prompt log, to be ignored
+├── sketch/            # working files, to be ignored
 └── .githooks/         # the pre-push hook running the comment gate
 ```
 
@@ -131,5 +130,5 @@ carries no provenance attestation.
   may propose one.
 - **A change under `.github/workflows/` travels as a patch** in
   `patch/` when the pushing credential lacks the `workflow` scope.
-- **Every prompt is logged** in `sketch/PROMPT-LOG.md` before the work
-  starts, as [DEV-PROCESS.md](DEV-PROCESS.md#the-prompt-log) says.
+- **This repository keeps no prompt log**, in `sketch/` or anywhere
+  else.
