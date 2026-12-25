@@ -21,7 +21,7 @@ holds). This file holds what is particular to this repository.
 | [ADR.md](ADR.md) | the decision record, and who may add to it |
 | [UPSTREAM_GO_MOD.md](UPSTREAM_GO_MOD.md) | the pin, what is derived from where, the intentional divergences; read before changing `src/` |
 | [docs/contributing/verifier.md](docs/contributing/verifier.md) | why the port is shaped as it is: the rules a change keeps |
-| [PROOF-CONTRACT.md](PROOF-CONTRACT.md) | what a client verifies, and the key proof's encoding |
+| [PROOF-CONTRACT.md](PROOF-CONTRACT.md) | what a client verifies, the key proof's encoding, and how a client reads a package's extension lists |
 | [SECURITY.md](SECURITY.md) | the security policy and what is in scope |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | the BSD-3-Clause notice for the derived files |
 | [patch/README.md](patch/README.md) | workflow changes waiting for a push with the `workflow` scope |

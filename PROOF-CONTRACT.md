@@ -84,6 +84,62 @@ verification is a refusal, and the reasons are the ones the engine's
 own client prints, so a consumer sees the same sentence whichever side
 of the seam it is on.
 
+## How a client reads a package's extension lists
+
+A package names the extensions its own includes read, in its
+`pkg.aontu`: `pkg.text_ext` lists the extensions read as text, and
+`pkg.bytes_ext` those read as bytes. The manifest restates both lists
+at its top level, as `text_ext` and `bytes_ext`, so the signature over
+the manifest covers them. A client holds a package to the lists when it
+acquires the package, and again when it syncs a project, by the rules in
+this section. It refuses with the codes the engine gives. This package
+reads no archive. It verifies the proof over the manifest, and so over
+the lists the manifest holds.
+
+A client reads each entry of either list as one extension:
+
+1. Drop the ASCII whitespace at either end: space, tab, line feed,
+   vertical tab, form feed, and carriage return.
+2. Drop one leading dot.
+3. Lowercase the ASCII letters.
+4. Keep the entry only where what remains is one or more ASCII letters
+   and digits.
+
+An absent list is an empty one. A field that holds anything but a list,
+or a list with an entry the last step does not keep, is a list the
+client cannot read.
+
+**An extension is in one list at most.** A client refuses a manifest
+that names an extension in both lists, or that holds a list the client
+cannot read, with `manifest_invalid`. The refusal comes before the
+client fetches the proof or the archive. A client refuses a package
+whose package file does either: with `manifest_invalid` at acquisition,
+and with `package_ext` at an include that needs the lists.
+
+**The package file lists what the manifest lists.** At acquisition, the
+package file inside the archive must name the same extensions as the
+manifest, list by list and in the same order, once the steps in this
+section have read every entry on both sides. Where the package file
+holds a list the client cannot read, or lists that differ from the
+manifest's, the client refuses the package with `manifest_invalid`. The
+refusal comes before the client evaluates any module of the package.
+The client caches and locks nothing of the package.
+
+**A package's lists admit files in its own archive alone.** When a
+client extracts an archive, it admits an entry that the engine's
+[archive allowlist](https://github.com/aontu-lang/aontu/blob/main/docs/reference-packages.md#what-an-archive-may-hold)
+does not name only where the entry's extension is in that package's own
+manifest lists. It refuses an archive that holds any other entry with
+`archive_entry_forbidden`. At sync, the client reads each vendored
+package again by the lists in that package's own package file.
+Acquisition proved those lists equal to the manifest's. A file that
+neither the allowlist nor those lists admit stops the sync before the
+sync writes the lock. No list admits `.js` or `.aon`. A package's
+lists widen no other package's archive. A consumer's own `--text-ext`
+and `--bytes-ext` flags widen no package it depends on, because
+acquisition, sync, and the evaluation of an import read a package's
+files by that package's lists alone.
+
 ## What is not here
 
 Signing. A client verifies; whoever holds the key signs, and the engine's
